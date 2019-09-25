@@ -231,6 +231,7 @@ This book addresses hardware designers and software engineers. Hardware designer
 
 The approach of this book is to present small to medium-sized typical hardware components to explore digital design with Chisel.
 
+
 % about me, backside
 
 %Martin Schoeberl is Associate Professor at the Technical University of Denmark, where he is teaching digital electronics and computer architecture. His research interest is on hard real-time systems, time-predictable computer architecture, and real-time Java. He has more than 100 publications in peer reviewed journals, conferences, and books.
@@ -262,6 +263,10 @@ construction language, \myref{https://chisel.eecs.berkeley.edu/}{Chisel}~\cite{c
 In this book, we focus on a higher abstraction level than usual in digital design books,
 to enable you to build more complex, interacting digital systems in a shorter time.
 
+这本书是一个使用现代硬件构建语言Chisel做数字系统设计的导论。
+在这本书，我们聚焦在比平常的硬件设计更高抽象层，
+使搭建更为复杂和交互性的硬件系统变得可能。
+
 This book and Chisel are targeting two groups of developers:
 (1) hardware designers and (2) software programmers.
 Hardware designers who are fluid in VHDL or Verilog and using other languages such as Python,
@@ -271,15 +276,31 @@ Software programmers may become interested in hardware design,
 e.g., as future chips from Intel will include programmable hardware to speed up programs.
 It is perfectly fine to use Chisel as your first hardware description language.
 
+这本书和Chisel的目标群体是两种开发者：
+（1）硬件设计者 （2）软件编程者
+
+硬件设计者，精通VHDL或是Verilog，使用其它语言，像是Python, Java, 或是TCL/TK去生成硬件，使其变成一个硬件建造语言，这样，生成硬件作为语言的一部分。
+
+软件编程者，对硬件设计有兴趣的软件程序员，例如，像是Intel未来的芯片会添加可编程硬件用来提高程序速度。
+
+
 Chisel brings advances in software engineering, such as object-orientated
 and functional languages, into digital design.
 Chisel does not only allow to express hardware at the register-transfer level
 but allows you to write hardware generators.
 
+Chisel给软件工程带来了优势，像是把目标和函数编程，代入了数字设计。
+Chisel不仅仅允许表示硬件在寄存器传输的抽象层，而且允许你编写硬件生成器。
+
 Hardware is now commonly described with a hardware description language.
 The time of drawing hardware components, even with CAD tools, is
 over. Some high-level schematics can give an overview of the system but are
 not intended to describe the system.
+
+硬件现在普遍通过硬件描述语言进行描述。
+描画硬件部分的时间，甚至是使用CAD工具画图，这个时代已经过去了。
+有一些高级草图可以给你一个系统的整体描绘，但是它们不是用来描述系统的。
+
 The two most common hardware description languages are Verilog and VHDL.
 Both languages are old, contain many legacies, and have a moving line of what
 constructs of the language are synthesizable to hardware.
@@ -288,6 +309,11 @@ block that can be synthesized into an
 \myref{https://en.wikipedia.org/wiki/Application-specific_integrated_circuit}{ASIC}.
 For hardware design in Chisel, Verilog serves as an intermediate language
 for testing and synthesis.
+
+两个最常用的硬件描述语言是Verilog和VHDL。
+这两个语言是古老的，包括大量规则，并且在综合到硬件的构建语言之间有一个变动的规则。
+不要把我理解错了：VHDL和Verilog可以完美描述用来综合成ASIC的硬件部分。
+对于Chisel的硬件设计，verilog充当一个测试和综合的中间语言。
 
 This book is not a general introduction to hardware design and the fundamentals of it.
 For an introduction of the basics in digital design, such as how to build a gate out of
@@ -307,6 +333,14 @@ As the build process in the examples is based on \code{sbt} and \code{make}
 basic knowledge of the command-line interface (CLI, also called terminal or
 Unix shell) will be helpful.
 
+这本书不是一个泛泛而谈的硬件设计和基础导论。
+对于一个基础的导论，像是如何使用CMOS晶体管搭建一个门电路，你要参考其它数字设计书。
+但是，这本书的目的是教你在一个抽象层中进行数字设计，作为当今描述ASIC或是设计FPGA的例子。
+作为这本书的前置需求，我们假设你有一些基本的布尔逻辑和二进制数系统的知识。
+更多的，一些任意编程语言的编程经验也是需要的。不需要Verilog或是VHDL的知识（译者认为你最好还是会一些）。
+Chisel能够成为你的第一个编程语言用来描述数字硬件。
+作为例子中的搭建过程是基于sbt和make，基本的命令行界面知识（CLI，又称terminal或是Unix shell）会是有用的。
+
 Chisel itself is not a big language. The basic constructs fit on
 \myref{https://chisel.eecs.berkeley.edu/doc/chisel-cheatsheet3.pdf}{one page}
 and can be learned within a few days.
@@ -316,13 +350,22 @@ The power of Chisel comes from the embedding of Chisel within
 \myref{https://www.scala-lang.org/}{Scala}, which itself in an expressive language.
 Chisel inherits the feature from Scala being ``a language that grows on you''~\cite{Scala}.
 However, Scala is not the topic of this book.
+
+Chisel用来硬件设计，本身不是一个大的语言。于是，这本书也不是一本大书。Chisel应该是比VHDL和Verilog更小, 
+VHDL/Verilog有很多规则。Chisel的力量来自于它是嵌入在Scala里的，Scala本身是一个有力的语言。
+但是，Scala不是本书的话题。
+
 % We provide a short section on Scala for hardware designers, but
 %A general introduction to Scala is better served by
 The textbook by Odersky et al.~\cite{Scala} provides a general introduction
 to Scala.
+
+我们提供了一个短的章节给硬件设计者，但是Odersky提供了一个更好的Scala导论。
+
 This book is a tutorial in digital design and the Chisel language; it is not
 a Chisel language reference, nor is it a book on complete chip design.
 
+这本书是一个数字设计和Chisel语言的教学，不是Chisel语言的参考书籍也不是一本完整的芯片设计书
 
 All code examples shown in this book are extracted from complete programs
 that have been compiled and tested. Therefore, the code shall not contain
@@ -332,9 +375,15 @@ of this book.
 Besides showing Chisel code, we have also tried to show useful designs and
 principles of good hardware description style.
 
+所有的书中代码例子来自经过编译和测试过的程序。所以，代码不应该含有任何语法问题。
+代码例子在本书的github repo里。除了提供Chisel代码以外，我也试图提供有用的设计和好的硬件描述风格的规则。
+
+
 This book is optimized for reading on a laptop or tablet (e.g., an iPad).
 We include links to further reading in the running text, mostly to
 \myref{https://en.wikipedia.org/}{Wikipedia} articles.
+
+这本书在笔电或是平板上为阅读经过了优化。我们在字里行间提供了链接，大多数是维基的文章。
 
 \section{Installing Chisel and FPGA Tools}
 
@@ -342,8 +391,12 @@ Chisel is a Scala library, and the easiest way to install Chisel and Scala is
 with \code{sbt}, the Scala build tool. Scala itself depends on the installation
 of the \myref{https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html}{Java JDK 1.8}.
 
+Chisel是一个Scala库，安装Chisel和Scala最简单的方法时通过sbt(Scala Build Tool)，一个用于Scala工程构建的工具。
+
 On Mac OS X, with the packet manager \myref{https://brew.sh/}{Homebrew},
 \code{sbt} is installed with:
+
+在Mac OS X中，通过包管理软件Homerew，sbt可以通过此命令安装
 
 \begin{verbatim}
 $ brew install sbt
@@ -366,6 +419,9 @@ Chisel and Scala can also be installed and used under Windows.
 \code{sbt} can be installed with a Windows installer, see:
 \myref{https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Windows.html}{Installing sbt on Windows}.
 
+Chisel和Scala也支持Windows操作系统。
+方法可以参考该网站。
+
 To build hardware for an FPGA, you need a synthesize tool. The two major
 FPGA vendors, Intel\footnote{former Altera} and Xilinx, provide free versions of
 their tools that cover small to medium-sized FPGAs. Those medium-sized
@@ -373,10 +429,15 @@ FPGAs are large enough to build multicore RISC style processors.
 Intel provides the \myref{https://www.altera.com/products/design-software/fpga-design/quartus-prime/download.html}{Quartus Prime Lite Edition} and Xilinx the
 \myref{https://www.xilinx.com/products/design-tools/vivado/vivado-webpack.html}{Vivado Design Suite, WebPACK Edition}.
 
+为了构建FPGA硬件，你需要综合工具。两大主要的FPGA工具供应商，Intel和Xilinx都提供了他们免费的工具，涵盖了小容量到中等容量大小的FPGA。其中，中等规模的FPGA已经足够容纳多核RISC架构处理器。
+
+
 \section{Hello World}
 
 Each book on a programming language shall start with a minimal example,
 called the \emph{Hello World} example. Following code is the first approach:
+
+每一本编程语言书都会从叫做“Hello world”的最小例子开始。以下代码是第一种方法。
 
 
 \shortlist{src/main/scala/HelloScala.scala}
@@ -384,11 +445,15 @@ called the \emph{Hello World} example. Following code is the first approach:
 
 \noindent Compiling and executing this short program with \code{sbt}
 
+编译、执行这个简短的程序通过sbt：
+
 \begin{chisel}
 $ sbt "runMain HelloScala"
 \end{chisel}
 
 \noindent leads to the expected output of a Hello World program:
+
+随后，Hollow World程序输出了预期的内容
 
 \begin{chisel}
 [info] Running HelloScala
@@ -399,12 +464,18 @@ Hello Chisel World!
 No, this is plain Scala code and not a representative Hello World
 program for a hardware design.
 
+然而，这就是Chisel吗？这个硬件被生成用于出书字符串？并不是这样，这里实际上是解释了Scala代码，并不代表着硬件设计的Hollo World程序。
+
+
 \section{Chisel Hello World}
 
 What is then the equivalent of a Hello World program for a hardware design?
 The minimal useful and visible design? A blinking LED is the hardware (or even
 embedded software) version of Hello World. If a LED blinks, we are ready to
 solve bigger problems!
+
+那么Hello World程序等价的硬件设计是什么？是最小的可用并且可视的设计？一个闪烁的LED是硬件（或者嵌入式软件）版本的Hello World。 
+如果一个LED闪烁，我们就可以解决更大的问题。
 
 \longlist{code/hello.txt}{A hardware Hello World in Chisel}{lst:chisel:hello}
 
@@ -416,6 +487,10 @@ to derive timing in the Hz range to achieve a visible blinking. In the above
 example, we count from 0 up to 25000000-1 and then toggle the blinking signal
 (\code{blkReg := \textasciitilde blkReg}) and restart the counter (\code{cntReg := 0.U}).
 That hardware then blinks the LED at 1~Hz.
+
+Figure~\ref{fig:chisel:hello}展现的是一个通过Chisel描述的闪烁LED。你是否理解这个代码案例的细节是不重要的。我们将会介绍这些内容在以下的章节中。
+仅仅需要注意这个电路通常有着高频率的时钟，例如50MHz，我们需要一个计数器来分频得到Hz级别的频率来实现可视化的闪烁。在这个例子中我们从0计数到25000000-1然后触发闪烁信号(\code{blkReg := \textasciitilde blkReg}) 
+然后复位计数器 (\code{cntReg := 0.U})。这个硬件以1~Hz频率闪烁LED。
 
 \section{An IDE for Chisel}
 
@@ -555,6 +630,8 @@ In this section, we introduce the basic components for digital design:
 combinational circuits and flip-flops.
 These essential elements can be combined to build larger, more interesting circuits.
 
+在这个章节，我们介绍数字设计的组成部分。这些基本的组成部分可以被合并到更大，更有趣的电路中。
+
 \section{Signal Types and Constants}
 
 Chisel provides three data types to describe signals, combinational logic, and registers:
@@ -568,29 +645,43 @@ as signed integer representation.
 Here is the definition for different types, an 8-bit \code{Bits}, an 8-bit unsigned integer, and a 10-bit
 signed integer:
 
+Chisel提供了三种数据类型用来描述型号，组合逻辑，和寄存器：Bits， UInts，和SInt。
+UInt和SInt是Bits的拓展，并且所有的三种类型代表bits的矢量。UInts表示这个bits的矢量是一个无符号的整型，SInt表示一个有符号的整型。Chisel使用二补数表示有符号数的整型。以下是不同类型的定义，8位Bits，8位无符号整型，和一个10位有符号整型：
+
+
 \shortlist{code/types.txt}
 
 \noindent The width of a vector of bits is defined by a Chisel width type (\code{Width}).
 The following expression casts the Scala integer \code{n} to a Chisel \code{width},
 which is used for the definition of the \code{Bits} vector:
 
+Bits的矢量宽度被Chisel的width类型定义。以下表示把scala的整型n转换成Chisel的宽度，用于Bits矢量的定义。
+
 \shortlist{code/n_w.txt}
 
 \noindent Constants can be defined by using a Scala integer and converting it to a Chisel type:
 
+常量可以通过Scala整型定义并把它转换成Chisel类型。定义一个为0的UInt常量，和定义一个为03的SInt常量。
+
 \shortlist{code/constants.txt}
 
 \noindent Constants can also be defined with a width, by using the Chisel width type:
+
+常量也可以随着宽度被定义，使用Chisel的width类型。 定义一个4位的常量8。
 
 \shortlist{code/const_width.txt}
 
 \noindent If you find the notion of 8.U and 4.W a little bit funny, consider it as a variant of an integer
 constant with a type. This notation is similar to 8L, representing a long integer constant in C, Java, and Scala.
 
+当你发现8.U和4.W的表示方式有些有趣，你可以认为它是一个整型常量附带一个类型。这个表示方式类似于8L，代表一个C，Java或Scala中的长整型。
+
 Chisel benefits from Scala's type inference and in many places type information can be left out.
 The same is also valid for bit widths. In many cases, Chisel will automatically infer the correct width.
 Therefore, a Chisel description of hardware is more concise and better readable than VHDL or
 Verilog.
+
+Chisel受益于Scala的类型推断，并且很多地方类型信息可以被省略。类似的也适用于位宽。在很多时候，Chisel会自动推断正确的宽度。于是，chisel描述的硬件语言比VHDL或Verilog更加简洁和可读。
 
 For constants defined in other bases than decimal, the constant is defined in a string with
 a preceding \code{h} for hexadecimal (base 16), \code{o} for octal (base 8), and \code{b}
@@ -598,16 +689,24 @@ for binary (base 2). The following example shows the definition of constant 255 
 bases. In this example we omit the bit width and Chisel infers the minimum width to fit
 the constants in, in this case 8 bits.
 
+对于以其它作为基底的十进制以外的常量，常量被定义为字符串，开头h是16进制，o是8进制，b是2进制。以下的例子表明了常量255的定义，在不同的基底。在这个例子，我们省略了位宽，chisel推断了最小宽度用来表示常量，在这个例子是8位。（16进制表示255， 8进制表示255， 二进制表示255）
+
+
 \shortlist{code/const_base.txt}
 
 \noindent The above code shows how to use an underscore to group digits in the
 string that represents a constant. The underscore is ignored.
+
+以上代码也表示了如何使用下划线去群组数字来标识常量。下划线是被忽略的。
 
 To represent logic values, Chisel defines the type \code{Bool}.
 \code{Bool} can represent a \emph{true} or \emph{false} value.
 The following code shows the definition of type \code{Bool} and the definition of
 \code{Bool} constants, by converting the Scala Boolean constants \code{true}
 and \code{false} to Chisel \code{Bool} constants.
+
+为了表示逻辑值，Chisel定义了Bool类型。Bool可以表示true或false值，以下的代码表示了Bool类型的定义以及Bool常量的定义，通过转换Scala Boolean常量true和false， 到Chisel的Bool类型。
+
 
 \shortlist{code/bool.txt}
 
@@ -620,6 +719,9 @@ to described combinational circuits: \code{\&} is the AND operator and \code{|} 
 the OR operator.
 Following line of code defines a circuit that combines signals \code{a} and \code{b} with \emph{and}
 gates and combines the result with signal \code{c} with \emph{or} gates.
+
+Chisel使用布尔逻辑操作符，和C，Java，Scala和可能很多其它编程语言中定义的一样，去描述组合电路。以下代码定义了一个对a和b进行与逻辑，然后把它的结果和c进行或逻辑的电路：
+
 
 \shortlist{code/logic.txt}
 
@@ -642,14 +744,24 @@ The standard logic operations in Chisel are:
 
 \shortlist{code/bool_ops.txt}
 
+在这个例子中我们没有定义类型也没有定义信号logic的宽度。这两个从表达式的type和width中推断而来。标准Chisel的逻辑操作是：
+1. 按位与
+2. 按位或
+3. 按位异或
+4. 按位取反（译者：这个和！有区别的，注意）
+
 \noindent The arithmetic operations use the standard operators:
 
 \shortlist{code/arith_ops.txt}
+
+算术操作使用标准操作符1. 加法 2. 减法 3. 相反数 4. 乘法 5. 除法 6. 余数：
 
 \noindent The resulting width of the operation is the maximum width of the operators for
 addition and subtraction, the sum of the two widths for the multiplication, and usually
 the width of the numerator for divide and modulo operations.\footnote{The exact
 details are available in the \myref{https://github.com/freechipsproject/firrtl/blob/master/spec/spec.pdf}{FIRRTL specification}.}
+
+加法和减法操作结果的宽度是操作数的最大宽度，乘法操作结果的库纳杜是两个操作数的位宽加和, 除法和余数操作的结果是被除数的位宽。
 
 A signal can also first be defined as a \code{Wire} of some type. Afterward, we can assign a
 value to the wire with the \code{:=} update operator.
@@ -725,6 +837,9 @@ such a 2:1 multiplexer, or mux for short. Depending on the value of the
 select signal (\code{sel}) signal \code{y} will represent signal \code{a} or
 signal \code{b}.
 
+复用器是一个选择选项的电路。在最基本的形式，它在二者选择其一。图2.2表示一个二选一复用器，或是用mux简单表示。取决于选择信号sel，y会表示信号a或是信号b。
+
+
 \begin{figure}
   \centering
   \includegraphics[scale=\scale]{figures/mux}
@@ -735,6 +850,8 @@ signal \code{b}.
 A multiplexer can be built from logic.
 However, as multiplexing  is such a standard operation, Chisel provides a multiplexer,
 
+一个复用器可以通过逻辑简单搭建。但是，复用是一个常用操作，Chisel提供了一个复用器。
+
 \shortlist{code/mux.txt}
 
 \noindent where \code{a} is selected when the \code{sel} is \code{true.B}, otherwise \code{b}
@@ -742,13 +859,20 @@ is selected. The type of \code{sel} is a Chisel \code{Bool}; the inputs \code{a}
 can be any Chisel base type or aggregate (bundles or vectors) as long as they are the same
 type.
 
+这里如果sel是true.B的话，选择a，反之选择b。sel的类型是Chisel Bool， a和b作为输入可以是任何Chisel基本类型或是集合（捆束或是矢量），只要它们的类型相同。
+
 With logical and arithmetical operations and a multiplexer, every combinational
 circuit can be described. However, Chisel provides further components and control abstractions
 for a more elegant description of a combinational circuit, which are described in
 a later chapter.
 
+通过逻辑和算术操作，一个复用器，每个组合电路都能被描述。但是，Chisel提供了更多部分和控制的抽象用来更优雅地描述组合电路，这些在稍后章节讲。
+
+
 The second basic component needed to describe a digital circuit is a state element,
 also called register, which is described next.
+
+第二个需要描述一个数字电路的基本组成部分是一个状态单元，又称寄存器，下边讲。
 
 \section{Registers}
 
@@ -757,22 +881,35 @@ Chisel provides a register, which is a collection of
 The register is implicitly connected to a global clock and is updated on the rising edge.
 When an initialization value is provided at the declaration of the register,
 it uses a synchronous reset connected to a global reset signal.
+
+Chisel提供了一个寄存器，这是一个D型触发器的集合。这个寄存器隐含连接到一个总时钟，并且上升触发。当一个初始值随着在寄存器声明的时候被提供，它使用的是一个同步复位，连接到总复位信号。
+
 A register can be any Chisel type that can be represented as a collection of bits.
 Following code defines an 8-bit register, initialized with 0 at reset:
+
+一个寄存器可以是任何bits集合的Chisel类型。下边的代码定义了一个八位寄存器，在复位初始化为0。
+
+
 
 \shortlist{code/register.txt}
 
 \noindent An input is connected to the register with the \code{:=} update operator and
 the output of the register can be used just with the name in an expression:
 
+一个输入连接到寄存器，通过:=更新操作数，输出的寄存器可以使用表达式通过名字调用。
+
 \shortlist{code/reg_con.txt}
 
 \noindent A register can also be connected to its input at the definition:
+
+寄存器也可以连接到它的输入使用如下定义: 
 
 \shortlist{code/reg_next.txt}
 
 \noindent A register can also be connected to its input and a constant as
 initial value at the definition:
+
+也可以连接到它的输入并使用一个常量作为初始值作为定义:
 
 \shortlist{code/reg_both.txt}
 
@@ -784,16 +921,25 @@ identifier consisting of several words. The convention is to start
 functions and variables with a lower case and classes (types) with
 an upper case.
 
+为了区分表示组合逻辑和寄存器的信号，一个常见的方式是在寄存器前边加上前缀ref。另一个常见的方式，来自Java和Scala，市区使用camelCase，由几个单词组成的标识。这个方式是函数和变量用首字母小写，类用首字母大写。
+
+
 \subsection{Counting}
 
 Counting is a fundamental operation in digital systems. On might count events.
 However, more often counting is used to define a time interval. Counting the
 clock cycles and triggering an action when the time interval has expired.
 
+计数是一个非常基本的操作在数字系统。计数可能时常发生。但是，经常计数是被使用去定义一个时间间隔。计数时钟，并引发一个操作，当时间间隔过期的时候。
+
+
 A simple approach is counting up to a value. However, in computer science,
 and digital design, counting starts at 0. Therefore, if we want to count till
 10, we count from 0 to 9. The following code shows such a counter that counts
 till 9 and wraps around to 0 when reaching 9.
+
+一个简单的方式是计数到一个值。但是，在计算机科学和数字设计，计数从0开始。于是，如果我们想要数到10，我们是从0数到9.以下代码表示一个计数器，数到9，并返回到0当数到9的时候。
+
 
 \shortlist{code/counter.txt}
 
@@ -906,6 +1052,9 @@ hardware \emph{Hello World} example. It used only internal state, a single LED o
 Copy that project into a new folder and extend it by adding some inputs to the \code{io} \code{Bundle}
 with \code{val sw = Input(UInt(2.W))}.
 
+在导论中，你补充了一个闪烁的LED在一个FPGA板上（来自chisel-example），这个是一个类似硬件Hello world的例子。它只是使用内部的状态，一个LED输出，没有输入。把那个项目复制到一个新的文件夹，并使用val sw = Input(UInt(2.W))添加一些输入到io捆束。
+
+
 \shortlist{code/basic_exercise.txt}
 
 \noindent For those switches, you also need to assign the pin names for the FPGA board.
@@ -913,16 +1062,24 @@ You can find examples of pin assignments in the Quartus project files of the ALU
 (e.g., for the \myref{https://github.com/schoeberl/chisel-examples/blob/master/quartus/altde2-115/alu.qsf}{DE2-115
 FPGA board}).
 
+对于这些开关，你也可以给FPGA板上的PIN分配名字。你可以找到管脚命名的例子在Quartus项目文件中的ALU项目（例如，DE2-115 FPGA 板子）。
+
 When you have defined those inputs and the pin assignment, start with a simple test:
 drop all blinking logic from the design and connect one switch to the LED output;
 compile and configure the FPGA device. Can you switch the LED on an off with the switch?
 If yes, you have now inputs available. If not, you need to debug your FPGA configuration.
 The pin assignment can also be done with the GUI version of the tool.
 
+当你已经定义了这些输入和管脚分配，开始一个简单的测试：关掉设计中所有闪烁逻辑，连接其中一个到LED输出；编译并设置FPGA期间。你可以通过开关把LED打开并关闭吗？如果是对的，你就有了可用的输入。如果没有，你需要给你的FPGA设置debug。这个也可以通过GUI版本的工具完成。
+
+
 Now use two switches and implement one of the basic combinational functions,
 e.g., AND two switches and show the result on the LED. Change the function.
 The next step involves three input switches to implement a multiplexer: one acts as
 a select signal, and the other two are the two inputs for the 2:1 multiplexer.
+
+现在使用两个开关并完成一个基本的组合电路函数，例如，二输入与门并在LED显示结果。改变函数。下一步包括三输入开关来完成一个复用器，一个充当选择信号，另外两个充当双输入复用器的输入。
+
 
 Now you have been able to implement simple combinational functions and test them
 in real hardware in an FPGA. As a next step, we will take a first look at how the build
@@ -930,17 +1087,26 @@ process works to generate an FPGA configuration. Furthermore, we will also
 explore a simple testing framework from Chisel, which allows you to test circuits
 without configuring an FPGA and toggle switches.
 
+现在你已经可以补充简单的组合函数并在一个实际的FPGA进行简单的测试。作为下一步，我们会看一下搭建过程如何生成FPGA设置。更多地，我们也会探索一个简单的Chisel测试框架，这允许你不去设置FPGA和开关来测试电路。
+
+
 \chapter{Build Process and Testing}
 
 To get started with more interesting Chisel code we first need to learn how to compile
 Chisel programs, how to generate Verilog code for execution in an FPGA, and how
 to write tests for debugging and to verify that our circuits are correct.
 
+为了开始更有趣的Chisel代码，我们第一需要学习如何编译Chisel程序，如何生成Verilog代码用来在FPGA执行，和如何写测试用于debug和验证我们的电路是正确的。
+
+
 Chisel is written in Scala, so any build process that supports Scala is possible
 with a Chisel project. One popular build tool for Scala is \myref{https://www.scala-sbt.org/}{sbt},
 which stands for the Scala interactive build tool.
 Besides driving the build and test process, \code{sbt} also downloads the correct
 version of Scala and the Chisel libraries.
+
+Chisel是用Scala写的，所以任何的支持Scala的搭建过程适用于Chisel项目。一个受欢迎的Scala搭建工具是sbt，sbt是Scala interactive Build Tool的简写。除了驱动搭建和测试过程，sbt也下载正确的Scala版本和Chisel 库。
+
 
 \section{Building your Project with sbt}
 
@@ -954,12 +1120,17 @@ Better use a dedicated version of Chisel and all other Scala libraries in your \
 Maybe sometimes it is also good to be able to write hardware code and test it without an Internet connection.
 For example, it is cool to do hardware design on a plane.
 
+Scala 库中表示Chisel和Chisel测试器的部分，是通过搭建过程从一个Maven仓库中下载的。库文件通过build.sbt被引用。它可以通过build.sbt设置，使用latest.release总是用最新的Chisel'版本。但是，这意味这每次搭建都要查看Maven仓库。查看需要互联网连接，为了搭建成功。最好使用一个特定的Chisel版本，所有其它的Scala库在你的build.sbt。可能有的时候你能够手写硬件代码并且在无网络连接的情况下测试是值得提倡的。例如，在飞机上进行硬件设计，酷。
+
+
 \subsection{Source Organization}
 
 \code{sbt} inherits the source convention from the \myref{https://maven.apache.org/}{Maven}
 build automation tool. Maven also organizes repositories of open-source Java libraries.\footnote{That is
 also the place where you downloaded the Chisel library on your first build:
 \url{https://mvnrepository.com/artifact/edu.berkeley.cs/chisel3}.}
+
+sbt继承来自于Maven自动化搭建工具的源文件法则。Maven也管理者开源Java函数库的仓库。
 
 \begin{figure}
 \dirtree{%
@@ -992,18 +1163,35 @@ The folder \code{target} contains the class files and other generated files.
 I recommend to also use a folder for generated Verilog files, which is usually
 call \code{generated}.
 
+图3.1表示了一个常见的Chisel项目的源文件树的结构。
+项目的根目录是项目home地址，这里包含了build.sbt。
+也可以包含一个Makefile用于搭建过程，一个README，和一个LICENSE文件。
+文件夹sec包含了所有源代码。
+在这里，main包含硬件源代码和test包含测试器，有一个分叉。
+Chisel继承自Scala，Scala继承自Java的源文件软件包的结构。
+软件包把你的Chisel代码组织成命名空间。软件包也可以包括下属软件包。
+文件夹target包括类文件和其它产生的文件。
+我也推荐用一个文件放置生成的Verilog文件，这个文件夹一般称为generated。
+
 
 To use the facility of namespaces in Chisel, you need to declare that a class/module
 is defined in a package, in this example in \code{mypacket}:
+
+为了使用Chisel命名空间的工具，你需要声明类或模块在软件包被定义，在这个例子里，在mypack:
 
 \shortlist{code/packet.txt}
 
 \noindent Note that in this example we see the import of the \code{chisel3} packet
 to use Chisel classes.
 
+注意在这个例子我们看到引入chisel3软件包，和使用chisel类
+
 To use the module \code{Abc} in a different context (packet name space),
 the components of packet \code{mypacket} need to be imported. The underscore
 (\_) acts as wildcard, meaning that all classes of \code{mypacket} are imported.
+
+为了使用Abc莫款在一个不同的地方（软件包命名空间），软件包的mypack需要被引用。下划线（_）充当万用字元，意味着所有mypack的类都要被引用。
+
 
 \shortlist{code/usepacket.txt}
 
@@ -1011,9 +1199,13 @@ the components of packet \code{mypacket} need to be imported. The underscore
 but use the fully qualified name \code{mypack.Abc} to refer to the module
 \code{Abc} in packet \code{mypack}.
 
+也可以不去引用来自mypack的所有类别，而是使用全名mypack.Abc代表mypack中的模块Abc
+
 \shortlist{code/usepacket2.txt}
 
 \noindent It is also possible to import just a single class and create an instance of it:
+
+引用只是一个单个的类，并创造它也是可以的：
 
 \shortlist{code/usepacket3.txt}
 
@@ -1021,6 +1213,8 @@ but use the fully qualified name \code{mypack.Abc} to refer to the module
 \subsection{Running sbt}
 
 A Chisel project can be compiled and executed with a simple \code{sbt} command:
+
+一个Chisel项目可以被编译并执行通过一个简单的sbt命令：
 
 \begin{verbatim}
 $ sbt run
@@ -1032,6 +1226,11 @@ that extends \code{App}. If there is more than one such object, all objects are 
 one can be selected.
 You can also directly specify the object that shall be executed as a parameter to \code{sbt}:
 
+这个命令会编译你所有的源文件树下的Chisel代码并搜索含有object和含有main方法的类别，或是简化的App。
+如果由多余一个类似的对象，所有的对象都会被列出以及可选。
+你也可以直接执行被传入sbt作为参数的对象：
+
+
 \begin{verbatim}
 $ sbt "runMain mypacket.MyObject"
 \end{verbatim}
@@ -1042,18 +1241,27 @@ unit tests and not objects with a \codefoot{main}.} However, Chisel testers, as 
 contain a \code{main}, but shall be placed in the \code{test} part of the source tree.
 To execute a \code{main} in the tester tree use following \code{sbt} command:
 
+根据默认sbt只是搜索main部分的源文件树而不是测试部分。
+但是，Chisel测试器，在这里描述的，含有一个main，但是应该放在源文件树的test部分。
+为了执行测试树的main，使用如下sbt命令：
+
 \begin{verbatim}
 $ sbt "test:runMain mypacket.MyTester"
 \end{verbatim}
 
 Now that we know the basic structure of a Chisel project and how to compile and run it
 with \code{sbt}, we can continue with a simple testing framework.
+
+现在我们知道了Chisel项目的基本构成和如何使用sbt编译运行，我们可以继续开始一个简单的测试框架了。
     
 \section{Testing with Chisel}
 
 Tests of hardware designs are usually called \myref{https://www.xilinx.com/support/documentation/sw_manuals/xilinx10/isehelp/ise_c_simulation_test_bench.htm}{test benches}.
 The test bench instantiates the design under test (DUT), drives input ports, observes output ports,
 and compares them with expected values.
+
+测试硬件设计一般称为testbench。
+这些testbench初始化被测试的设计（DUT），驱动输入端口，观察输出端口，与它们和期待值比较。
 
 Chisel provides test benches in the form of a \code{PeekPokeTester}.
 One strength of Chisel is that it can use the full power of Scala to write those
@@ -1062,7 +1270,14 @@ in a software simulator and compare the simulation of the hardware with the
 software simulation. This method is very efficient when testing an implementation
 of a processor~\cite{lipsi:arcs2018}.
 
+Chisel提供的testbench叫PeekPokeTester。
+其中Chisel的一个优势是它能够全力使用Scala写入这些testbench。
+一个人，比方说，可以在软件模拟器编写期望的硬件功能，并把硬件仿真和软件仿真进行比较。
+这个方法是非常有效的，当测试写好的处理器的时候。
+
 To use the \code{PeekPokeTester}, following packages need to be imported:
+
+使用PeekPokeTester，以下软件包需要引入：
 
 \shortlist{code/test_import.txt}
 
@@ -1070,14 +1285,20 @@ To use the \code{PeekPokeTester}, following packages need to be imported:
 called DUT), (2) the testing logic, also called test bench, and (3) the tester objects
 that contains the \code{main} function to start the testing.
 
+测试电路需要（至少）三个部分：1. 接受测试的器件（经常称为DUT）2. 测试逻辑，也称testbench 3. 包含main函数的测试对象用来开始测试。
+
 The following code shows our simple design under test. It contains two input
 ports and one output port, all with a 2-bit width. The circuit does a bit-wise AND
 to it returns on the output:
+
+以下代码表明了我们简单的接受测试的设计。它包含输入端口和一个输出端口，全是2位宽的。这个电路执行按位AND并返回给输出：
 
 \shortlist{code/test_dut.txt}
 
 \noindent The test bench for this DUT extends \code{PeekPokeTester} and has
 the DUT as a parameter for the constructor:
+
+该DUT的testbench拓展了PeekPokeTester，并把DUT作为建造器的参数：
 
 \shortlist{code/test_bench_simple.txt}
 
@@ -1491,16 +1712,27 @@ However, more often, a description in the form of a table is more efficient.
 We let the synthesize tool extract and minimize the Boolean equations.
 Two basic circuits, best described in a table form, are a decoder and an encoder.
 
+在本章节，我们探索各种组合电路，基本的建造模块，我们可以用来构建更加复杂的系统·。
+基本上所有的组合电路都能通过布尔算式被编写。
+但是，更常见的情况，一个表格的描述是更为有效的。
+我们让综合工具抓取并缩小布尔算式。
+两个基本电路，最好是通过表格方式描述，一个是译码器，另一个是编码器。
+
 \section{Combinational Circuits}
 
 Before describing some standard combinational building blocks, we will explore
 how combinational circuits can be expressed in Chisel.
 The simplest form is a Boolean expression, which can be assigned a name:
 
+在我们描述一些标准的组合建造模块，我们会探索组合电路如何在Chisel种被表示。
+最简单的是布尔算式，这个可以通过给名字分配：
+
 \shortlist{code/comb_bool.txt}
 
 \noindent The Boolean expression is given a name (\code{e}) by assigning it
 to a Scala value. The expression can be reused in other expressions:
+
+布尔逻辑表达式通过给一个名字（a）一个Scala值。这个表达式可以在其它表达式重新使用：
 
 \shortlist{code/comb_use.txt}
 
@@ -1508,9 +1740,15 @@ Such an expression is considered fixed. A reassignment to \code{e}
 with \code{=} would result in a Scala compiler error: \code{reassignment to val}.
 A try with the Chisel operator \code{:=}, as shown below,
 
+这样的表达式被认为是固定的。
+通过=给e命名会导致Scala编译器错误：reassignment to val。
+尝试Chisel操作符:=, 像是如下，
+
 \shortlist{code/comb_error.txt}
 
 \noindent results in a runtime exception: \code{Cannot reassign to read-only}.
+
+导致runtime例外：不能重新分配给只读。
 
 Chisel also supports describing combinational circuits with conditional updates.
 Such a circuit is declared as a \code{Wire}. Then you uses conditional operations,
@@ -1518,6 +1756,11 @@ such as \code{when}, to describe the logic of the circuit.
 The following code declares a \code{Wire} \code{w} of type \code{UInt} and assigns a default
 value of \code{0}. The \code{when} block takes a Chisel \code{Bool} and reassigns
 \code{3} to \code{w} if \code{cond} is \code{true.B}.
+
+Chisel也支持描述组合电路通过条件性更新。
+这样的电路先被声明为一个Wire，然后使用条件操作，例如when，然后描述电路的逻辑。
+接下来的代码表明了类型UInt的Wire，并把它分配给默认值0。
+when部分接受一个Chisel的Bool，并重新分配给w，如果条件true.B。
 
 \shortlist{code/comb_wire.txt}
 
